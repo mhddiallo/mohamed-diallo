@@ -10,6 +10,11 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL(`/${defaultLocale}`, request.url))
   }
 
+  // Unlisted product page: short link /absa -> French version
+  if (pathname === '/absa') {
+    return NextResponse.redirect(new URL('/fr/absa', request.url))
+  }
+
   // Translated URLs: /fr/a-propos -> internal route /fr/about
   const [, locale, segment, ...rest] = pathname.split('/')
   if (locale && isLocale(locale) && segment) {

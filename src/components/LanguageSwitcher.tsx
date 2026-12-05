@@ -13,6 +13,8 @@ import {
 } from '@/lib/i18n'
 import { useAltLink } from './AltLink'
 
+const UNTRANSLATED = new Set(['absa'])
+
 /** FR | EN segmented toggle that keeps the visitor on the equivalent page. */
 export function LanguageSwitcher({ locale, title }: { locale: Locale; title: string }) {
   const pathname = usePathname() || `/${locale}`
@@ -29,6 +31,8 @@ export function LanguageSwitcher({ locale, title }: { locale: Locale; title: str
         routeKeyFromSegment(locale, segment) ??
         (segment in routes ? (segment as RouteKey) : undefined)
       if (key) to = href(target, key)
+      // Pages whose URL is the same in both languages (e.g. /absa)
+      else if (UNTRANSLATED.has(segment)) to = `/${target}/${segment}`
     }
   }
 
